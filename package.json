@@ -2,24 +2,30 @@
   "displayName": "Homebridge Electrolux Wellbeing",
   "name": "homebridge-electrolux-wellbeing",
   "version": "0.1.0",
-  "description": "Connects to your Electrolux Purefier.",
+  "description": "Connects to your Electrolux Purifier.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git://github.com/baboons/homebridge-electrolux-wellbeing.git"
+    "url": "git+https://github.com/baboons/homebridge-electrolux-wellbeing.git"
   },
   "bugs": {
-    "url": "https://github.com/baboons/homebridge-electrolux-wellbeing.git/issues"
+    "url": "https://github.com/baboons/homebridge-electrolux-wellbeing/issues"
   },
   "engines": {
-    "node": ">=10.17.0",
-    "homebridge": ">=1.0.0"
+    "node": "^22.12.0 || ^24.0.0 || ^26.0.0",
+    "homebridge": "^1.8.0 || ^2.0.0"
   },
+  "type": "module",
   "main": "dist/index.js",
+  "files": [
+    "dist",
+    "config.schema.json"
+  ],
   "scripts": {
+    "lint": "eslint . --max-warnings=0 && prettier --check src eslint.config.js",
+    "format": "prettier --write src eslint.config.js",
     "dev": "npm run watch",
-    "lint": "eslint src/**.ts --max-warnings=0",
-    "watch": "npm run build && npm link && nodemon",
+    "watch": "npm run build && npm link && (tsc --watch --preserveWatchOutput & node --watch-preserve-output --watch node_modules/homebridge/bin/homebridge.js -I -D -Q)",
     "build": "rimraf ./dist && tsc",
     "prepublishOnly": "npm run lint && npm run build"
   },
@@ -27,20 +33,17 @@
     "homebridge-plugin"
   ],
   "dependencies": {
-    "axios": "^0.19.0",
-    "axios-auth-refresh": "^3.0.0",
-    "lodash": "^4.17.20"
+    "axios": "^1.21.1"
   },
   "devDependencies": {
-    "@types/node": "^14.11.8",
-    "@typescript-eslint/eslint-plugin": "^4.4.1",
-    "@typescript-eslint/parser": "^4.4.1",
-    "eslint": "^7.11.0",
-    "homebridge": "^1.2.2",
-    "nodemon": "^2.0.5",
-    "prettier": "^2.1.2",
-    "rimraf": "^3.0.2",
-    "ts-node": "^9.0.0",
-    "typescript": "^4.0.3"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "homebridge": "^2.5.1",
+    "prettier": "^3.10.1",
+    "rimraf": "^6.1.4",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
   }
 }

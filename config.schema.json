@@ -15,13 +15,17 @@
         "title": "Password",
         "type": "string",
         "required": true,
-        "default": ""
+        "default": "",
+        "x-schema-form": {
+          "type": "password"
+        }
       },
       "pollTime": {
         "title": "Polling time (seconds)",
         "type": "number",
         "required": true,
-        "default": 10
+        "default": 10,
+        "minimum": 5
       }
     }
   }

@@ -3,6 +3,10 @@
 This is the Electrolux Wellbeing plugin for [Homebridge](https://github.com/nfarina/homebridge). This plugin will add support for Electrolux Air Purifier with all it's sensors (Air Quality, Temperature, Humidity, CO2 and Light) 
 to your Home app. 
 
+## Requirements
+- Node.js 22.12, 24 or 26
+- Homebridge 1.8 or later, including 2.x
+
 ## Installation
 `npm install -g homebridge-electrolux-wellbeing` or use Homebridge UI
 
